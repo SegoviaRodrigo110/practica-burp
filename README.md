@@ -58,27 +58,7 @@ Para comprobar que lo tienes: en una terminal escribe `python3 --version`.
 
 ---
 
-## Cómo subirla a GitHub
 
-### Opción A — desde la web (la más fácil)
-1. Entra a <https://github.com> e inicia sesión.
-2. Arriba a la derecha: **+ → New repository**.
-3. Nombre del repositorio: **`practica-burp`** (así el ZIP se llama `practica-burp-main`,
-   igual que en la presentación). Ponlo en **Public**.
-4. Crea el repositorio y entra a **Add file → Upload files**.
-5. Arrastra los 4 archivos (`servidor.py`, `index.html`, `style.css`, `README.md`).
-6. **Commit changes.** Listo: comparte el link del repositorio.
-
-### Opción B — por comandos (git)
-```bash
-cd practica-burp
-git init
-git add .
-git commit -m "Pagina de practica Burp Suite"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/practica-burp.git
-git push -u origin main
-```
 
 Los que hagan la práctica entran al link → **Code → Download ZIP** → descomprimen →
 `python3 servidor.py`.
