@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Demo - Inicio de sesion</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Portal Demo <span>(practica)</span></div>
+  <h1>Iniciar sesion</h1>
+  <p class="aviso">Pagina de practica para Burp Suite. Datos ficticios.</p>
+
+  <!-- El formulario envia usuario y contrasena por POST a /login -->
+  <form id="loginForm" method="POST" action="/login">
+    <label>Usuario</label>
+    <input type="text" name="usuario" id="usuario" placeholder="usuario">
+
+    <label>Contrasena</label>
+    <input type="password" name="contrasena" id="contrasena" placeholder="contrasena">
+
+    <p class="error" id="error"></p>
+    <button type="submit">Entrar</button>
+  </form>
+
+  <p class="pista">Pista para la practica: usuario <b>cliente</b> / contrasena <b>cliente123</b></p>
+</div>
+
+<script>
+  // ============================================================
+  //  VALIDACION DEL LADO DEL CLIENTE (solo en el navegador).
+  //  Es INSEGURA a proposito: el servidor NO revisa esto, por lo
+  //  que con Burp Suite se puede saltar (Ejercicio 2).
+  // ============================================================
+  var form = document.getElementById("loginForm");
+  form.addEventListener("submit", function (e) {
+    var pass = document.getElementById("contrasena").value;
+    var error = document.getElementById("error");
+    if (pass.length < 8) {
+      e.preventDefault();  // bloquea el envio desde el navegador
+      error.textContent = "La contrasena debe tener al menos 8 caracteres.";
+    }
+  });
+</script>
+</body>
+</html>
